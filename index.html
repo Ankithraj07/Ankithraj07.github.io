@@ -1051,10 +1051,15 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 const wrap = document.getElementById('certWrap');
 const track = document.getElementById('certTrack');
 let isDown=false, startX, scrollLeft;
+// MOUSE DRAG
 wrap.addEventListener('mousedown',e=>{ isDown=true; startX=e.pageX-wrap.offsetLeft; scrollLeft=wrap.scrollLeft; wrap.style.cursor='grabbing'; });
 wrap.addEventListener('mouseleave',()=>{ isDown=false; wrap.style.cursor='grab'; });
 wrap.addEventListener('mouseup',()=>{ isDown=false; wrap.style.cursor='grab'; });
 wrap.addEventListener('mousemove',e=>{ if(!isDown)return; e.preventDefault(); const x=e.pageX-wrap.offsetLeft; wrap.scrollLeft=scrollLeft-(x-startX)*1.5; });
+
+// TOUCH DRAG — mobile fix
+wrap.addEventListener('touchstart',e=>{ startX=e.touches[0].pageX-wrap.offsetLeft; scrollLeft=wrap.scrollLeft; });
+wrap.addEventListener('touchmove',e=>{ e.preventDefault(); const x=e.touches[0].pageX-wrap.offsetLeft; wrap.scrollLeft=scrollLeft-(x-startX)*1.5; },{passive:false});
 </script>
 </body>
 </html>
